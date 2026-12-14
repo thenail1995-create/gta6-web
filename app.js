@@ -37,6 +37,22 @@
     f.addEventListener('click',function(){xem.querySelector('img').src=f.getAttribute('data-lon');xem.querySelector('img').alt=f.querySelector('img').alt;xem.classList.add('mo');});
   });
 
+  // Từ lạ: chạm/focus một .tu → bong bóng nghĩa dưới từ; chạm chỗ khác hoặc Esc → ẩn
+  var bong=document.createElement('div'); bong.id='bong'; bong.hidden=true; bong.setAttribute('role','tooltip');
+  document.body.appendChild(bong);
+  function hienBong(tu){
+    bong.textContent=tu.getAttribute('data-nghia'); bong.hidden=false;
+    var r=tu.getBoundingClientRect(), w=document.documentElement.clientWidth, bw=bong.offsetWidth;
+    var x=Math.max(8,Math.min(r.left,w-bw-8));
+    bong.style.left=(x+window.pageXOffset)+'px'; bong.style.top=(r.bottom+window.pageYOffset+6)+'px';
+  }
+  document.addEventListener('click',function(ev){
+    var tu=ev.target.closest&&ev.target.closest('.tu');
+    if(tu){ev.preventDefault();hienBong(tu)}else if(!ev.target.closest('#bong')){bong.hidden=true}
+  });
+  document.addEventListener('focusin',function(ev){var tu=ev.target.closest&&ev.target.closest('.tu'); if(tu) hienBong(tu)});
+  document.addEventListener('keydown',function(ev){if(ev.key==='Escape') bong.hidden=true});
+
   // Tìm nhanh (chỉ mục /tim.json)
   var o=document.querySelector('#tim'); if(!o) return;
   var kq=document.querySelector('#ket-qua'), dl=null;
@@ -51,4 +67,5 @@
     r.forEach(function(x){dong(x.u,x.l,x.t)});
     if(!r.length) dong(null,'Không thấy','Thử gõ tên xe, súng hoặc nhiệm vụ khác');
   });
+
 })();
