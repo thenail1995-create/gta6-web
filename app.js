@@ -40,18 +40,28 @@
   // Từ lạ: chạm/focus một .tu → bong bóng nghĩa dưới từ; chạm chỗ khác hoặc Esc → ẩn
   var bong=document.createElement('div'); bong.id='bong'; bong.hidden=true; bong.setAttribute('role','tooltip');
   document.body.appendChild(bong);
+  var moDang=null;
+  function dongBong(){bong.hidden=true; if(moDang){moDang.removeAttribute('aria-describedby'); moDang=null}}
   function hienBong(tu){
-    bong.textContent=tu.getAttribute('data-nghia'); bong.hidden=false;
+    bong.textContent=tu.getAttribute('data-nghia'); bong.hidden=false; bong.style.left='';
+    if(moDang&&moDang!==tu) moDang.removeAttribute('aria-describedby');
+    moDang=tu; tu.setAttribute('aria-describedby','bong');
     var r=tu.getBoundingClientRect(), w=document.documentElement.clientWidth, bw=bong.offsetWidth;
     var x=Math.max(8,Math.min(r.left,w-bw-8));
     bong.style.left=(x+window.pageXOffset)+'px'; bong.style.top=(r.bottom+window.pageYOffset+6)+'px';
   }
   document.addEventListener('click',function(ev){
     var tu=ev.target.closest&&ev.target.closest('.tu');
-    if(tu){ev.preventDefault();hienBong(tu)}else if(!ev.target.closest('#bong')){bong.hidden=true}
+    if(tu){ev.preventDefault();hienBong(tu)}else if(!ev.target.closest('#bong')){dongBong()}
   });
   document.addEventListener('focusin',function(ev){var tu=ev.target.closest&&ev.target.closest('.tu'); if(tu) hienBong(tu)});
-  document.addEventListener('keydown',function(ev){if(ev.key==='Escape') bong.hidden=true});
+  document.addEventListener('keydown',function(ev){if(ev.key==='Escape') dongBong()});
+  document.addEventListener('focusout',function(ev){
+    var tu=ev.target.closest&&ev.target.closest('.tu'); if(!tu) return;
+    var den=ev.relatedTarget;
+    if(den&&den.closest&&(den.closest('.tu')||den.closest('#bong'))) return;
+    dongBong();
+  });
 
   // Tìm nhanh (chỉ mục /tim.json)
   var o=document.querySelector('#tim'); if(!o) return;
