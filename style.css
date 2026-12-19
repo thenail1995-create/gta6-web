@@ -382,3 +382,15 @@ footer b{color:var(--tx2)}
 .viec .thang .bac .so{width:28px;height:28px;border-radius:8px;font-size:15px}
 .viec .thang .bac h3{font-size:14px;margin:0;line-height:1.3}
 .viec .thang .bac p{font-size:13.5px;margin:2px 0 0}
+
+/* trang /ma-ket/ : băng cảnh báo màu kem, ô số/chữ đầu trang, lưới 1 cột điện thoại (<520px) + 2 cột từ 520px, mã két số to */
+.bao.kem{background:rgba(253,235,189,.08);border:1.5px solid rgba(253,235,189,.55);color:var(--tx)}
+.bao.kem>svg{color:var(--kem)}
+.bao.kem a{color:var(--kem);text-decoration:underline}
+.so-ket div{display:flex;flex-direction:column;justify-content:center}
+.so-ket .o-chu b{font-size:17px;line-height:1.15;letter-spacing:-.01em}
+.luoi-ket{grid-template-columns:1fr;gap:12px}
+@media (min-width:520px){.luoi-ket{grid-template-columns:1fr 1fr}}
+.luoi-ket .viec .nd{padding:11px 12px 12px}
+.viec .ma-so{font-size:30px;line-height:1.05;color:var(--kem);letter-spacing:.08em;font-variant-numeric:tabular-nums;margin:2px 0 0}
+.viec.da .ma-so{text-decoration:line-through;opacity:.55}
